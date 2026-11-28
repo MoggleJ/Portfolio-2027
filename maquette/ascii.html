@@ -115,6 +115,8 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 .leg ul{list-style:none;padding:0;margin:0;color:var(--mute);font-size:.92rem}
 .leg li{padding-left:2.4ch;text-indent:-2.4ch}
 .leg li::before{content:'-> ';color:var(--vio)}
+.kw{display:flex;flex-wrap:wrap;gap:6px 8px;margin:12px 0 0;padding:0}
+.kw span{font-size:.74rem;line-height:1.5;color:var(--vio);border:1px solid #c9b8ff40;padding:.05rem .55rem;white-space:nowrap}
 
 /* formation : trois planètes ASCII */
 .sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
@@ -232,6 +234,7 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
   .sys > div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 16px;align-items:center}
   .sys .pl{grid-row:1/span 4;margin:0}
   .sys .where{margin-top:2px}
+  .sys .kw{grid-column:2}
   .pj{grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:12px 0}.pj .no{display:none}.pj .th{width:64px}
   .grp{margin-top:34px}
   .landing{margin-top:50px}
@@ -262,8 +265,8 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
       <span class="pill reveal"><i>[*]</i>Disponible à partir de septembre 2027</span>
       <h1 class="reveal" style="--d:.08s">Jade <em>Barbier</em></h1>
       <p class="role reveal" style="--d:.12s">Ingénieure systèmes embarqués, réseaux et cybersécurité</p>
-      <p class="lead reveal" style="--d:.16s">Élève ingénieure à l'ENSIM, en alternance chez SNCF Voyageurs. Je cherche un premier poste à la frontière du logiciel et du matériel.</p>
-      <div class="ctas reveal" style="--d:.24s"><a class="btn f" href="#">Télécharger le CV</a><a class="btn" href="#projets">Voir les projets</a><a class="ln" href="https://www.linkedin.com/in/jade-barbier-b261b8266" target="_blank" rel="noopener">LinkedIn</a><a class="ln" href="https://github.com/MoggleJ" target="_blank" rel="noopener">GitHub</a></div>
+      <p class="lead reveal" style="--d:.16s">En alternance chez SNCF Voyageurs, je peux rejoindre votre équipe dès septembre 2027 pour rendre vos systèmes embarqués et vos réseaux fiables et sûrs.</p>
+      <div class="ctas reveal" style="--d:.24s"><a class="btn f" href="#">Télécharger le CV</a><a class="btn" href="#contact">Discutons-en</a><a class="ln" href="https://www.linkedin.com/in/jade-barbier-b261b8266" target="_blank" rel="noopener">LinkedIn</a><a class="ln" href="https://github.com/MoggleJ" target="_blank" rel="noopener">GitHub</a></div>
     </div>
     <div class="me" id="station">
       <pre class="deco" id="heroDeco" aria-hidden="true"></pre>
@@ -282,39 +285,39 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
   <!-- expérience -->
   <section id="experience">
-    <div class="sec-h reveal"><span class="num">01</span><h2>Expérience</h2><p>Trois ans d'alternance et un premier emploi</p></div>
+    <div class="sec-h reveal"><span class="num">01</span><h2>Expérience</h2><p>Ce que j'apporte déjà sur le terrain</p></div>
     <div class="trip">
       <article class="leg next reveal"><div class="mk"><pre data-mk="ghost"></pre><pre class="rail"></pre></div><div>
         <div class="when">Septembre 2027</div>
-        <h3>Prochaine étape : un premier poste d'ingénieure</h3></div>
+        <h3>Prochaine étape : rejoindre votre équipe</h3></div>
       </article>
       <article class="leg reveal"><div class="mk"><pre data-mk="big"></pre><pre class="rail"></pre></div><div>
         <div class="when">Sept. 2024 — sept. 2027<em>en cours</em></div>
         <h3>Alternance en informatique embarquée et réseaux</h3><p class="where"><img src="assets/sncf.webp" alt="">SNCF Voyageurs, CIM du Mans</p>
-        <ul><li>Tests de conformité des équipements embarqués aux spécifications ITxPT : consommation électrique, services échangés.</li><li>Client EST pour une preuve de concept de sécurisation des communications à bord (mTLS).</li><li>Outil de test de connexion SFTP et étude d'impact du Cyber Resilience Act.</li></ul></div>
+        <ul><li>Tests de conformité des équipements embarqués aux spécifications ITxPT : consommation électrique, services échangés.</li><li>Client EST pour une preuve de concept de sécurisation des communications à bord (mTLS).</li><li>Outil de test de connexion SFTP et étude d'impact du Cyber Resilience Act.</li></ul><p class="kw" aria-label="Mots-clés"><span>Python</span><span>Docker</span><span>mTLS</span><span>SSH / SFTP</span><span>Tests</span><span>Documentation technique</span></p></div>
       </article>
       <article class="leg reveal"><div class="mk"><pre data-mk="small"></pre><pre class="rail"></pre></div><div>
         <div class="when">Juin — août 2023</div>
         <h3>Opératrice de conditionnement</h3><p class="where"><img src="assets/colart.webp" alt="">Colart International, Le Mans</p>
-        <ul><li>Assemblage, contrôle et conditionnement sur lignes de production, dans le respect des normes qualité et sécurité.</li></ul></div>
+        <ul><li>Assemblage, contrôle et conditionnement sur lignes de production, dans le respect des normes qualité et sécurité.</li></ul><p class="kw" aria-label="Mots-clés"><span>Contrôle qualité</span><span>Rigueur</span><span>Travail en équipe</span></p></div>
       </article>
     </div>
   </section>
 
   <!-- formation -->
   <section id="formation">
-    <div class="sec-h reveal"><span class="num">02</span><h2>Formation</h2><p>Une école d'ingénieurs au Mans</p></div>
+    <div class="sec-h reveal"><span class="num">02</span><h2>Formation</h2><p>Une formation d'ingénieur en alternance, tournée vers la pratique</p></div>
     <div class="sys">
       <div class="reveal"><pre class="pl" data-planet="moon" aria-hidden="true"></pre><span class="yr">2019 — 2022</span><h3>Baccalauréat général</h3><p class="where"><img src="assets/malraux.webp" alt="">Lycée André Malraux, Allonnes</p></div>
-      <div class="reveal" style="--d:.12s"><pre class="pl" data-planet="ensim" aria-hidden="true"></pre><span class="yr">2024 — 2027</span><h3>Cycle ingénieur en alternance</h3><p class="where"><img src="assets/ensim.webp" alt="">ENSIM, Le Mans</p><p>Systèmes embarqués, réseaux, cybersécurité. Projets d'équipe en mécatronique, IA et application mobile.</p></div>
-      <div class="reveal" style="--d:.24s"><pre class="pl" data-planet="goal" aria-hidden="true"></pre><span class="yr">Sept. 2027</span><h3>Diplôme d'ingénieure</h3><p>Prochaine étape</p></div>
+      <div class="reveal" style="--d:.12s"><pre class="pl" data-planet="ensim" aria-hidden="true"></pre><span class="yr">2024 — 2027</span><h3>Cycle ingénieur en alternance</h3><p class="where"><img src="assets/ensim.webp" alt="">ENSIM, Le Mans</p><p>Systèmes embarqués, réseaux, cybersécurité. Projets d'équipe en mécatronique, IA et application mobile.</p><p class="kw" aria-label="Mots-clés"><span>C</span><span>C++</span><span>Python</span><span>Kotlin</span><span>Réseaux</span><span>Cybersécurité</span></p></div>
+      <div class="reveal" style="--d:.24s"><pre class="pl" data-planet="goal" aria-hidden="true"></pre><span class="yr">Sept. 2027</span><h3>Diplôme d'ingénieure</h3><p>Prête à démarrer chez vous</p></div>
     </div>
     <a class="more reveal" href="parcours-universitaire.html">Détail des semestres</a>
   </section>
 
   <!-- projets -->
   <section id="projets">
-    <div class="sec-h reveal"><span class="num">03</span><h2>Projets</h2><p>Cliquez sur un projet pour le détail</p></div>
+    <div class="sec-h reveal"><span class="num">03</span><h2>Projets</h2><p>Ouvrez un projet pour voir comment je travaille</p></div>
     <div id="groups"></div>
   </section>
   <dialog class="sheet" id="sheet" aria-label="Détail du projet"></dialog>
@@ -323,14 +326,14 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
   <!-- compétences -->
   <section id="competences">
-    <div class="sec-h reveal"><span class="num">04</span><h2>Compétences</h2><p>Des spécialités du quotidien aux technologies déjà pratiquées</p></div>
+    <div class="sec-h reveal"><span class="num">04</span><h2>Compétences</h2><p>Ce que je peux prendre en charge dès mon arrivée, et ce que je connais aussi</p></div>
     <div class="skills"><pre class="ship" id="ship" aria-hidden="true"></pre><div class="doms"><div id="doms"></div><p class="langs reveal" id="langs"></p></div></div>
   </section>
 
   <!-- contact -->
   <section class="contact" id="contact">
     <div class="sec-h reveal"><span class="num">05</span><h2>Travaillons <em>ensemble</em></h2></div>
-    <p class="reveal">Disponible en septembre 2027 pour un poste d'ingénieure en systèmes embarqués, réseaux ou cybersécurité.</p>
+    <p class="reveal">Vous recrutez en systèmes embarqués, réseaux ou cybersécurité pour septembre 2027 ? Écrivez-moi, on en discute.</p>
     <div class="links reveal"><a class="btn f" href="mailto:jade72210@gmail.com">jade72210@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/jade-barbier-b261b8266" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="https://github.com/MoggleJ" target="_blank" rel="noopener">GitHub</a><a class="btn" href="#">CV (PDF)</a></div>
   </section>
 
