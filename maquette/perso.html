@@ -16,7 +16,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
-html{overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.7 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip}
 a{color:inherit}
 button{font:inherit;color:inherit}
@@ -56,6 +56,7 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
 .panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start;margin-top:44px;min-height:420px}
 .panel[hidden]{display:none}
+.panel > *{min-width:0}
 .panel h2{margin:0 0 12px;font:700 clamp(1.8rem,3.4vw,2.6rem)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:var(--hi)}
 .panel p{color:var(--mute);margin:0 0 16px;max-width:52ch}
 .art{color:var(--mute);width:100%;user-select:none}
@@ -87,7 +88,7 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
 @media (max-width:900px){
   .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .panel{grid-template-columns:1fr;gap:26px;min-height:0}
+  .panel{grid-template-columns:minmax(0,1fr);gap:26px;min-height:0}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .head{grid-template-columns:1fr;padding-top:40px}.waver{display:none}
 }

@@ -166,7 +166,7 @@ const M=SPR.map((s,i)=>{const el=document.createElement('pre');el.className='mon
   el.innerHTML=s.join('\n').replace(/o/g,'<span class="e">o</span>');stage.appendChild(el);
   return{el,mode:'ground',th:(START[i]-90)*Math.PI/180,w:(i%2?1:-1)*(.08+.05*i),hop:0,hv:0,x:0,y:0,vx:0,vy:0,phi:0,eyes:$$('.e',el),w0:0,h0:0}});
 let C={x:0,y:0},RAD=1,cw=1;
-function measure(){const W=planet.clientWidth;cw=W/PC;C={x:(PX)*cw,y:PY*cw*2};RAD=PRAD*cw;
+function measure(){const W=planet.getBoundingClientRect().width;cw=W/PC;C={x:(PX)*cw,y:PY*cw*2};RAD=PRAD*cw;
   stage.style.setProperty('--mf',Math.max(11,cw*2.6)+'px');M.forEach(m=>{m.w0=m.el.offsetWidth;m.h0=m.el.offsetHeight});
   // drapeau planté en haut à droite
   flag.style.left=(C.x+RAD*Math.cos(-1.05))+'px';flag.style.top=(C.y+RAD*Math.sin(-1.05)-flag.offsetHeight)+'px';

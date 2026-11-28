@@ -16,7 +16,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
-html{scroll-behavior:smooth;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;overflow-x:clip}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.7 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -217,7 +217,6 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
   .top.open nav a::before{content:'> ';opacity:1}.top.open nav a::after{content:none}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:10px}
   .me{order:-1;width:min(46%,210px);margin:40px auto 10px}
-  .me .tog{display:none}
   .me .ball{cursor:pointer}
   .sys{grid-template-columns:1fr;gap:46px}.sys .pl{max-width:280px}
   .skills{grid-template-columns:1fr}.ship{display:none}

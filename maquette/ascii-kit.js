@@ -125,8 +125,20 @@ function measure(){const p=document.createElement('span');p.textContent='0'.repe
   p.style.cssText='position:absolute;visibility:hidden;font:100px/1 "IBM Plex Mono",monospace;white-space:pre';
   document.body.appendChild(p);ADV=p.getBoundingClientRect().width/5000;p.remove()}
 const fits=new Set();
-AK.fit=(el,cols,rows)=>{const f=()=>{const w=el.clientWidth;if(!w)return;const fs=w/(cols*ADV);el.style.fontSize=fs+'px';el.style.lineHeight=(fs*ADV*2)+'px';if(rows)el.style.height=(rows*fs*ADV*2)+'px'};
-  fits.add(f);f();return f};
+// Les téléphones arrondissent ou agrandissent les très petits caractères, ce qui déforme les dessins.
+// En dessous de MIN px, la grille est dessinée à MIN px puis réduite par une transformation.
+const MIN=10;
+AK.fit=(el,cols,rows)=>{const f=()=>{const st=el.style;st.width=st.height=st.transform=st.marginRight=st.marginBottom=st.maxWidth='';el._k=0;
+    const w=el.clientWidth;if(!w)return;const h0=el.clientHeight,fs=w/(cols*ADV);
+    if(fs>=MIN){st.fontSize=fs+'px';st.lineHeight=(fs*ADV*2)+'px';if(rows)st.height=(rows*fs*ADV*2)+'px';return}
+    const k=fs/MIN,abs=getComputedStyle(el).position==='absolute';
+    st.fontSize=MIN+'px';st.lineHeight=(MIN*ADV*2)+'px';st.width=(w/k)+'px';st.maxWidth='none';st.transformOrigin='0 0';st.transform=`scale(${k})`;
+    if(rows)st.height=(rows*MIN*ADV*2)+'px';else if(abs)st.height=(h0/k)+'px';
+    if(!abs){st.marginRight=(w-w/k)+'px';el._k=k;mb(el)}};
+  fits.add(f);f();ro&&ro.observe(el);return f};
+// la hauteur réelle d'une grille réduite dépend de son contenu : on recale la marge quand il change
+const mb=el=>{if(el._k&&el._k<1)el.style.marginBottom=(el.offsetHeight*(el._k-1))+'px'};
+const ro=window.ResizeObserver?new ResizeObserver(es=>es.forEach(e=>mb(e.target))):null;
 const refit=()=>{measure();fits.forEach(f=>f())};
 measure();document.fonts&&document.fonts.ready.then(refit);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(refit,80)});
