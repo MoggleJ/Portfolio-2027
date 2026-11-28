@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jade Barbier · Côté personnel</title>
+<meta name="description" content="La partie personnelle du portfolio de Jade Barbier : voyages, carnet photo, lectures, mangas, électronique et souvenirs d'enfance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+/* même univers que ascii.html : fond nuit, caractères violets, titres Sora avec un mot en italique */
+:root{
+  --bg:#07070d;--ink:#ebe8f5;--mute:#a6a2bd;--dim:#6f6898;--line:#ffffff1c;
+  --vio:#c9b8ff;--hi:#f6f4ff;--ok:#7ef0b0;--gut:clamp(16px,4vw,48px);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+html{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 'IBM Plex Mono',ui-monospace,monospace;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+pre{margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;white-space:pre}
+:focus-visible{outline:2px dashed var(--vio);outline-offset:4px}
+b.p1{font-weight:inherit;color:var(--hi)}
+b.p2{font-weight:inherit;color:var(--vio)}
+b.p3{font-weight:inherit;color:var(--mute)}
+#globe{color:var(--dim)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);background:#07070de6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px dashed var(--line)}
+.back{text-decoration:none;color:var(--mute);font-size:.88rem}
+.back::before{content:'<- ';color:var(--vio)}
+.back:hover{color:var(--hi)}
+.mark{font-weight:600;text-decoration:none}.mark span{color:var(--vio)}
+
+main{max-width:1100px;margin:0 auto;padding:0 var(--gut) 80px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding:70px 0 40px}
+.eyebrow{font-size:.8rem;color:var(--vio);letter-spacing:.12em}
+.eyebrow::after{content:' ──────';color:var(--dim)}
+h1{margin:14px 0 16px;font:800 clamp(2.6rem,6vw,4.6rem)/1 Sora,system-ui,sans-serif;letter-spacing:-.035em;color:var(--hi);text-wrap:balance}
+h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;color:var(--vio);font-size:1.1em}
+.intro{color:var(--mute);max-width:60ch;margin:0}
+.waver{color:var(--hi);font-size:14px;line-height:16px}
+
+/* onglets : une tuile par thème */
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.tab{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 14px 12px;border:1px dashed var(--line);background:#ffffff04;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.tab i{font-style:normal;font-size:.75rem;color:var(--dim)}
+.tab pre{color:var(--mute);font-size:11px;line-height:12px;min-height:36px}
+.tab span{font-size:.86rem;font-weight:500;line-height:1.3}
+.tab:hover{border-color:var(--vio)}
+.tab[aria-selected="true"]{border:1px solid var(--vio);background:#c9b8ff12}
+.tab[aria-selected="true"] pre,.tab[aria-selected="true"] i{color:var(--vio)}
+
+.panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start;margin-top:44px;min-height:420px}
+.panel[hidden]{display:none}
+.panel h2{margin:0 0 12px;font:700 clamp(1.8rem,3.4vw,2.6rem)/1.1 Sora,system-ui,sans-serif;letter-spacing:-.02em;color:var(--hi)}
+.panel p{color:var(--mute);margin:0 0 16px;max-width:52ch}
+.art{color:var(--mute);width:100%;user-select:none}
+.hint{font-size:.8rem;color:var(--dim);margin-top:8px}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list li{display:flex;gap:1ch;align-items:baseline}
+.list li::before{content:'->';color:var(--vio);flex:none}
+.list li{flex-wrap:wrap}
+.list button{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink)}
+.list button:hover,.list button[aria-pressed="true"]{color:var(--vio)}
+.list small{color:var(--dim)}
+.todo{display:inline-block;font-size:.72rem;color:var(--dim);border:1px dashed var(--dim);padding:0 .5ch;margin-left:.6ch;white-space:nowrap}
+.fav{display:inline-block;font-size:.8rem;color:var(--bg);background:var(--vio);padding:.1rem .6rem;margin-bottom:14px}
+.btn{display:inline-flex;text-decoration:none;font-weight:500;font-size:.9rem;padding:.45rem .9rem;border:1px solid var(--vio);color:var(--vio)}
+.btn::before{content:'['}.btn::after{content:']'}
+.btn:hover{background:var(--vio);color:var(--bg)}
+
+/* carnet photo : la photo apparaît en ASCII puis se développe au survol */
+.photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ph{margin:0}
+.ph .fr{position:relative;border:1px dashed var(--line);overflow:hidden;color:var(--mute);background:#0b0a14}
+.ph .fr pre{position:relative;transition:opacity .5s}
+.ph .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ph:hover .fr img,.ph:focus-within .fr img{opacity:1}
+.ph figcaption{font-size:.8rem;color:var(--dim);margin-top:6px}
+.panel.wide{grid-template-columns:minmax(0,1fr)}
+
+.foot{text-align:center;color:var(--dim);font-size:.8rem;padding:60px 0 10px}
+
+@media (max-width:900px){
+  .tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .panel{grid-template-columns:1fr;gap:26px;min-height:0}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .head{grid-template-columns:1fr;padding-top:40px}.waver{display:none}
+}
+@media (max-width:520px){
+  body{font-size:14px}
+  .tab{padding:10px}.tab pre{display:none}
+  .photos{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="back" href="ascii.html#atterrissage">Retour au portfolio</a>
+  <a class="mark" href="ascii.html">Jade<span>.</span>B</a>
+</header>
+<main>
+  <div class="head">
+    <div>
+      <span class="eyebrow">CÔTÉ PERSONNEL</span>
+      <h1>En dehors du <em>travail</em></h1>
+      <p class="intro" id="intro"></p>
+    </div>
+    <pre class="waver" id="waver" aria-hidden="true"></pre>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Thèmes" id="tabs"></div>
+
+  <section class="panel" role="tabpanel" id="p-voyages" aria-labelledby="t-voyages">
+    <div><h2>Voyages</h2><p>D'autres pays, d'autres langues, d'autres façons de travailler. Le globe se fait tourner à la souris ou au doigt ; cliquez une destination pour y aller.</p><ul class="list" id="trips"></ul></div>
+    <div><pre class="art" id="globe" aria-hidden="true"></pre><p class="hint">Glisser pour tourner</p></div>
+  </section>
+  <section class="panel wide" role="tabpanel" id="p-photos" aria-labelledby="t-photos" hidden>
+    <div><h2>Carnet <em>photo</em></h2><p>Les photos s'affichent d'abord en ASCII ; survolez-les ou touchez-les pour les développer.</p></div>
+    <div class="photos" id="photos"></div>
+  </section>
+  <section class="panel" role="tabpanel" id="p-lecture" aria-labelledby="t-lecture" hidden>
+    <div><h2>Lecture</h2><p id="booksText"></p><ul class="list" id="books"></ul></div>
+    <pre class="art" id="shelf" aria-hidden="true"></pre>
+  </section>
+  <section class="panel" role="tabpanel" id="p-manga" aria-labelledby="t-manga" hidden>
+    <div><h2>Mangas et <em>animation</em></h2><span class="fav" id="fav"></span><p id="mangaText"></p><ul class="list" id="manga"></ul></div>
+    <pre class="art" id="hat" aria-hidden="true"></pre>
+  </section>
+  <section class="panel" role="tabpanel" id="p-maker" aria-labelledby="t-maker" hidden>
+    <div><h2>Électronique <em>maker</em></h2><p id="makerText"></p><a class="btn" id="makerLink" target="_blank" rel="noopener"></a></div>
+    <pre class="art" id="console" aria-hidden="true"></pre>
+  </section>
+  <section class="panel" role="tabpanel" id="p-enfance" aria-labelledby="t-enfance" hidden>
+    <div><h2>Enfance</h2><p id="childText"></p><ul class="list" id="child"></ul></div>
+    <pre class="art" id="match" aria-hidden="true"></pre>
+  </section>
+
+  <p class="foot"><a class="back" href="ascii.html#atterrissage">Retour au portfolio</a></p>
+</main>
+<script src="ascii-kit.js"></script>
+<script src="world-mask.js"></script>
+<script src="perso-data.js"></script>
+<script src="perso.js"></script>
+</body>
+</html>

@@ -5,7 +5,6 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 
 // ---------- titres, apparitions, phrases tapées ----------
-$$('[data-title]').forEach(el=>AK.title(el,el.dataset.title));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
   if(e.target.dataset.say)type(e.target)}),{threshold:.15});
 $$('.reveal').forEach(el=>io.observe(el));
@@ -60,6 +59,7 @@ function type(el){const s=el.dataset.say;el.setAttribute('aria-label',s);
       port.textContent=[...txt].map((ch,i)=>ch==='\n'?ch:((i%(COLS+1))/COLS+((i/(COLS+1))|0)/ROWS)/2<k?ch:N[(Math.random()*N.length)|0]).join('');
       if(k<1.1)requestAnimationFrame(f);else{port.textContent=txt;setTimeout(()=>{if(tog.getAttribute('aria-pressed')!=='true')me.classList.remove('ascii')},900)}})(t0)}
   img.complete&&img.naturalWidth?ready():img.addEventListener('load',ready);
+  $('.ball',me).addEventListener('click',()=>{if(!tog.hidden&&getComputedStyle(tog).display==='none')tog.click()});
   tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);me.classList.toggle('ascii',on);tog.textContent=on?'Version photo':'Version ASCII'});
 })();
 
@@ -113,22 +113,26 @@ $('#groups').addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)
 sheet.addEventListener('click',e=>{if(e.target===sheet||e.target.closest('.x'))sheet.close()});
 sheet.addEventListener('close',()=>{if(sheetScene)sheetScene.on=false});
 
-// ---------- compétences : jauges et fusée, un étage par domaine ----------
-(()=>{const LV=['bases','intermédiaire','autonome','avancé'],S=window.SKILLS||[];
-  const gauge=l=>`<span class="gauge" aria-hidden="true">[${'#'.repeat(l)}<s>${'.'.repeat(4-l)}</s>]</span><span class="sr">niveau ${LV[l-1]}</span>`;
-  $('#lv').innerHTML=LV.map((n,i)=>`<span>${gauge(i+1)} ${n}</span>`).join('');
-  $('#doms').innerHTML=S.map((c,i)=>`<div class="dom reveal" data-i="${i}"><h3><i>${String(i+1).padStart(2,'0')}</i>${c.title}</h3><div class="sks">${c.skills.map(([n,l])=>`<span class="sk">${n}${gauge(l)}</span>`).join('')}</div></div>`).join('');
+// ---------- compétences : trois niveaux, la fusée a un étage par niveau ----------
+(()=>{const S=(window.SKILLS||[]).filter(c=>c.title!=='Communication'),LANG=(window.SKILLS||[]).find(c=>c.title==='Communication');
+  const TIERS=[{k:'***',t:'Spécialités',p:'Ce que je pratique au quotidien, en entreprise comme en projet.',lv:[4]},
+    {k:'**',t:'Je maîtrise aussi',p:'Utilisé en projet, je suis autonome dessus.',lv:[3]},
+    {k:'*',t:"J'ai aussi des bases en",p:'Découvert en cours ou en projet, prêt à être approfondi.',lv:[1,2]}];
+  const nice=s=>(s.charAt(0)+s.slice(1).toLowerCase()).replace('cao','CAO').replace('3d','3D').replace('devops','DevOps');
+  $('#doms').innerHTML=TIERS.map((T,i)=>{const rows=S.map(c=>[c.title,c.skills.filter(([,l])=>T.lv.includes(l)).map(([n])=>n)]).filter(([,l])=>l.length);
+    return `<div class="dom t${i+1} reveal" data-i="${i}"><h3><i aria-hidden="true">${T.k}</i>${T.t}</h3><p>${T.p}</p><dl>${rows.map(([d,l])=>`<div><dt>${nice(d)}</dt><dd>${l.map(n=>`<span>${n}</span>`).join('')}</dd></div>`).join('')}</dl></div>`}).join('');
+  if(LANG)$('#langs').innerHTML='<b>Langues</b>'+LANG.skills.map(([n])=>n.replace(' (Natif)',', langue maternelle').replace('(C1 - 940)','(C1, score 940)')).join(' · ');
   $$('#doms .reveal').forEach(el=>io.observe(el));
-  const ship=$('#ship'),IN=10;let on=-1;
+  const ship=$('#ship'),IN=12,H=[6,4,3];let on=0;
   const pad=(s,w)=>{const l=Math.floor((w-s.length)/2);return ' '.repeat(l)+s+' '.repeat(w-s.length-l)};
-  function draw(t){const L=[],B=(s,i)=>i===on?`<b class="on">${s}</b>`:s,o='      ';
-    L.push(o+'     /\\','',o+'    /  \\',o+'   / MJ \\',o+'  /      \\');
-    S.forEach((c,i)=>{L.push(B(o+' |'+'='.repeat(IN)+'|',i),B(o+' |'+pad(String(i+1).padStart(2,'0'),IN)+'|',i),B(o+' |'+pad(i===on?'<  >':'',IN)+'|',i))});
-    L.push(o+' |'+'='.repeat(IN)+'|',o+'/|  ||  ||  |\\','     / |__________| \\','    /___|  /__\\  |___\\');
-    const F='%#*+:.';const fl=(n,w)=>Array.from({length:w},()=>F[Math.min(F.length-1,n+Math.floor(Math.random()*3))]).join('');
-    if(!R){L.push('<span class="fl">'+'           '+fl(0,4)+'</span>','<span class="fl">'+'            '+fl(1,2)+'</span>','<span class="fl">'+'            '+fl(3,2)+'</span>')}
-    ship.innerHTML=L.filter(l=>l!=='').join('\n')}
-  draw(0);if(!R)setInterval(draw,90);
+  function draw(){const L=[],o='     ';const B=(s,i)=>i===on?`<b class="on">${s}</b>`:s;
+    L.push(o+'      /\\',o+'     /  \\',o+'    /    \\',o+'   /  MJ  \\',o+'  /        \\');
+    TIERS.forEach((T,i)=>{L.push(B(o+' |'+'='.repeat(IN)+'|',i));for(let r=0;r<H[i];r++)L.push(B(o+' |'+pad(r===Math.floor(H[i]/2)?T.k:'',IN)+'|',i))});
+    L.push(o+' |'+'='.repeat(IN)+'|',o+'/|  ||    ||  |\\','    / |____________| \\','   /___|  /____\\  |___\\');
+    const F='%#*+:.',fl=(n,w)=>Array.from({length:w},()=>F[Math.min(5,n+Math.floor(Math.random()*3))]).join('');
+    if(!R)L.push('<span class="fl">'+' '.repeat(12)+fl(0,4)+'</span>','<span class="fl">'+' '.repeat(13)+fl(1,2)+'</span>','<span class="fl">'+' '.repeat(13)+fl(3,2)+'</span>');
+    ship.innerHTML=L.join('\n')}
+  draw();if(!R)setInterval(draw,90);
   const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){on=+e.target.dataset.i;$$('.dom').forEach(d=>d.classList.toggle('on',+d.dataset.i===on))}}),{rootMargin:'-45% 0px -45% 0px'});
   $$('.dom').forEach(d=>so.observe(d));
 })();
@@ -137,25 +141,9 @@ sheet.addEventListener('close',()=>{if(sheetScene)sheetScene.on=false});
 const stage=$('#stage'),planet=$('#planet'),flag=$('#flag');
 const PC=120,PRw=58,PX=60,PY=33,PRAD=36,pg=new Grid(PC,PRw);
 AK.fit(planet,PC);
-let pull=0,opened=false;
-// intérieur : trois couches, des souvenirs dans chacune
-const RELICS=[[.86,-.45,'[=]'],[.84,-1.05,'-=>'],[.55,-.35,'?'],[.55,-1.1,'?'],[.22,-.32,'[o]'],[.2,-1.1,'<3']];
 function drawPlanet(t){pg.clear();const spin=t*.25;
   const r=rng(3);for(let i=0;i<40;i++){const c=Math.floor(r()*PC),w=Math.floor(r()*PRw);if(Math.hypot(c-PX,(w-PY)*2)>PRAD+3){const k=Math.sin(t*(1+r()*2)+i);pg.put(c,w,k>.6?'+':'.')}}
-  const wedge=(x,y)=>x>0&&y<0;
-  const lift=pull/(2);
-  AK.sphere(pg,{x:PX,y:PY,r:PRAD,spin,relief:'planet',skip:(pull>0||opened)?wedge:null});
-  if(pull>0||opened){
-    for(let w=Math.floor(PY-PRAD/2);w<=PY;w++)for(let c=PX;c<=PX+PRAD;c++){const x=(c+.5-PX)/PRAD,y=(w+.5-PY)*2/PRAD,d=Math.hypot(x,y);if(d>1||!wedge(x,y))continue;
-      // bords de la coupe, croûte, manteau, noyau qui bouillonne
-      const edge=c===PX||w===PY,arc=Math.abs(d-.72)<.035||Math.abs(d-.38)<.04;
-      pg.pen=edge||arc?1:d<.38?2:0;
-      pg.put(c,w,c===PX?'|':w===PY?'_':arc?'.':d>.72?'#':d>.38?(Math.sin(c*.9+w*2.3)>.55?'+':' '):(Math.sin(t*6+c*.8+w*1.7)>-.2?'@':'%'));pg.pen=0}
-    if(opened)RELICS.forEach(([d,a,s])=>{pg.pen=1;pg.text(PX+d*PRAD*Math.cos(a)-s.length/2,PY+d*PRAD*Math.sin(a)/2,s);pg.pen=0});
-    if(!opened){// la part soulevée par le drapeau
-      const sub=new Grid(PC,PRw);AK.sphere(sub,{x:PX,y:PY,r:PRAD,spin,relief:'planet',skip:(x,y)=>!wedge(x,y)});
-      for(let w=0;w<PRw;w++)for(let c=0;c<PC;c++){const ch=sub.get(c,w);if(ch!==' ')pg.put(c,w-lift,ch)}}
-  }
+  AK.sphere(pg,{x:PX,y:PY,r:PRAD,spin,relief:'planet'});
   planet.innerHTML=pg.html()}
 AK.scene(planet,drawPlanet);
 
@@ -170,8 +158,8 @@ function measure(){const W=planet.clientWidth;cw=W/PC;C={x:(PX)*cw,y:PY*cw*2};RA
   stage.style.setProperty('--mf',Math.max(11,cw*2.6)+'px');M.forEach(m=>{m.w0=m.el.offsetWidth;m.h0=m.el.offsetHeight});
   // drapeau planté en haut à droite
   flag.style.left=(C.x+RAD*Math.cos(-1.05))+'px';flag.style.top=(C.y+RAD*Math.sin(-1.05)-flag.offsetHeight)+'px';
-  $$('.layers').forEach(el=>{const l=+el.dataset.l,d=[.86,.55,.2][l];el.style.left=(C.x+RAD*1.08)+'px';el.style.top=(C.y-d*RAD*.9-8)+'px'})}
-flag.textContent=' ______\n|  MJ  \\\n|______/\n|\n|\n|';
+}
+const flagPre=$('pre',flag);flagPre.textContent=' ______\n|  MJ  \\\n|______/\n|\n|\n|';
 measure();addEventListener('resize',()=>setTimeout(measure,120));document.fonts&&document.fonts.ready.then(measure);
 let ptr={x:-1e4,y:-1e4},held=null,off={x:0,y:0},hist=[];
 addEventListener('pointermove',e=>{ptr={x:e.clientX,y:e.clientY};if(held){const r=stage.getBoundingClientRect();held.x=e.clientX-r.left+off.x;held.y=e.clientY-r.top+off.y;hist.push([performance.now(),held.x,held.y]);if(hist.length>6)hist.shift()}},{passive:true});
@@ -208,36 +196,50 @@ function step(t){const dt=Math.min(.033,(t-last)/1000);last=t;
 requestAnimationFrame(step);
 
 // drapeau : on le tire vers le haut pour soulever une part de la planète
-let y0=null;const closeB=$('#closeLid');
-const setPull=v=>{pull=v;flag.style.transform=`translateY(${-v*cw*2/2}px)`;if(R)drawPlanet(0)};
-const open=()=>{opened=true;pull=0;flag.style.transform='';stage.classList.add('opened');closeB.hidden=false;if(R)drawPlanet(0)};
-flag.addEventListener('pointerdown',e=>{if(opened)return;y0=e.clientY;flag.setPointerCapture(e.pointerId)});
-flag.addEventListener('pointermove',e=>{if(y0===null)return;setPull(Math.min(16,Math.max(0,(y0-e.clientY)/(cw*2))*1.2))});
-const rel=()=>{if(y0===null)return;y0=null;if(pull>7)open();else if(pull===0){flag.animate([{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:500})}else setPull(0)};
-flag.addEventListener('pointerup',rel);flag.addEventListener('pointercancel',rel);
-flag.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
-closeB.addEventListener('click',()=>{opened=false;stage.classList.remove('opened');setPull(0);closeB.hidden=true});
+// drapeau : on le tire vers le haut, il s'arrache et ouvre la page personnelle
+let y0=null,pull=0;
+const setPull=v=>{pull=v;flagPre.style.transform=`translateY(${-v}px)`};
+function warp(href){const el=$('#warp');if(R){location.href=href;return}
+  const cols=Math.ceil(innerWidth/8.4),rows=Math.ceil(innerHeight/16),N='.:+*#%@',t0=performance.now();el.classList.add('on');
+  (function f(t){const k=(t-t0)/650;let out='';
+    for(let r=0;r<rows;r++){for(let c=0;c<cols;c++){const d=Math.hypot(c/cols-.5,(r/rows-.5)*.6);out+=d<k*.9?N[(Math.random()*N.length)|0]:' '}out+='\n'}
+    el.textContent=out;if(k<1)requestAnimationFrame(f);else location.href=href})(t0)}
+flag.addEventListener('pointerdown',e=>{e.preventDefault();y0=e.clientY;flag.setPointerCapture(e.pointerId);flag.classList.add('pulling')});
+flag.addEventListener('pointermove',e=>{if(y0===null)return;setPull(Math.min(90,Math.max(0,y0-e.clientY)))});
+const rel=()=>{if(y0===null)return;y0=null;flag.classList.remove('pulling');
+  if(pull>45){warp(flag.href);return}
+  setPull(0);flagPre.animate([{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(6deg)'},{transform:'rotate(0)'}],{duration:500})};
+flag.addEventListener('pointerup',rel);flag.addEventListener('pointercancel',()=>{y0=null;flag.classList.remove('pulling');setPull(0)});
+// un clic seul montre qu'il faut tirer ; au clavier, Entrée ouvre la page
+flag.addEventListener('click',e=>{if(e.detail>0)e.preventDefault()});
+flag.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();warp(flag.href)}});
 
 // ---------- la fusée : elle descend dans la voie de gauche puis se pose sur la planète ----------
 (()=>{const rk=$('#rocket'),tr=$('#trail'),main=$('main');
-  const BODY=['    /\\    ','   /  \\   ','  | () |  ','  | MJ |  ','  |    |  ',' /|    |\\ ','/_|____|_\\','   /__\\   '];
-  const F='%#*+:.';let vel=0,lastY=scrollY,landed=false;
-  function frame(){const sy=scrollY;vel+=((sy-lastY)-vel)*.2;lastY=sy;
+  const UP=['    /\\    ','   /  \\   ','  | () |  ','  | MJ |  ','  |    |  ',' /|    |\\ ','/_|____|_\\','   /__\\   '];
+  // tête en bas : le dessin retourné ligne par ligne, obliques inversées
+  const DOWN=['   \\--/   ','\\-|----|-/',' \\|    |/ ','  |    |  ','  | MJ |  ','  | () |  ','   \\  /   ','    \\/    '];
+  const F='%#*+:.';let vel=0,lastY=scrollY,landed=false,dir=1;
+  function frame(){const sy=scrollY;vel+=((sy-lastY)-vel)*.2;lastY=sy;if(Math.abs(vel)>.6)dir=vel>0?1:-1;
     const mr=main.getBoundingClientRect(),gut=parseFloat(getComputedStyle(main).paddingRight);
-    const W=rk.offsetWidth,H=13*BODY.length;
+    const W=rk.offsetWidth,H=13*UP.length;
     const laneX=mr.left+gut+10,baseY=110+Math.min(1,sy/500)*(innerHeight*.42-110);
     const pr=planet.getBoundingClientRect(),cx=pr.left+C.x,top=pr.top+C.y-RAD-H+4;
     let x=laneX,y=baseY;const dist=top-baseY;
     if(dist<320){const k=Math.max(0,Math.min(1,1-dist/320));x=laneX+(cx-W/2-laneX)*k*k*(3-2*k)}
     if(dist<=0)y=top;
     const now=dist<=0;if(now!==landed){landed=now;if(now)cheer()}
-    rk.style.transform=`translate(${x}px,${y}px)`;
+    const down=!landed&&dir>0;
     const thrust=landed?0:Math.min(5,1+Math.floor(Math.abs(vel)/8));
     const fl=[];for(let i=0;i<thrust;i++){const w=Math.max(1,4-i);fl.push(' '.repeat(5-Math.ceil(w/2))+Array.from({length:w},()=>F[Math.min(5,i+Math.floor(Math.random()*2))]).join(''))}
-    rk.innerHTML=BODY.join('\n')+(fl.length?'\n<span class="fl">'+fl.join('\n')+'</span>':'');
-    // traînée au-dessus quand la fusée descend vite
+    // la flamme sort toujours à l'arrière : au-dessus quand la fusée pique vers le bas
+    if(down){rk.innerHTML=(fl.length?'<span class="fl">'+fl.reverse().join('\n')+'</span>\n':'')+DOWN.join('\n');y-=fl.length*13}
+    else rk.innerHTML=UP.join('\n')+(fl.length?'\n<span class="fl">'+fl.join('\n')+'</span>':'');
+    rk.style.transform=`translate(${x}px,${y}px)`;
+    // traînée derrière la fusée quand elle va vite
     const n=landed?0:Math.min(14,Math.floor(Math.abs(vel)/4));
-    tr.textContent=Array.from({length:n},(_,i)=>i%2?'    :':'    .').join('\n');tr.style.transform=`translate(${x}px,${y-n*13}px)`;
+    tr.textContent=Array.from({length:n},(_,i)=>i%2?'    :':'    .').join('\n');
+    tr.style.transform=`translate(${x}px,${down?y-n*13:y+rk.offsetHeight}px)`;
   }
   frame();addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);
   if(!R)setInterval(frame,90);
