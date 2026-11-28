@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Jade Barbier, ingénieure systèmes embarqués, réseaux et cybersécurité. Maquette du sprint 1, direction art ASCII.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07070d;--ink:#ebe8f5;--mute:#a6a2bd;--dim:#6f6898;--line:#ffffff1c;
@@ -46,6 +46,9 @@ b.p2{font-weight:inherit;color:var(--vio)}
 .btn::before{content:'['}.btn::after{content:']'}
 .btn:hover,.btn.f{background:var(--vio);color:var(--bg)}
 .btn.s{font-size:.8rem;padding:.3rem .6rem}
+.menu{display:none;border:1px solid var(--line);background:none;color:var(--hi);font-size:.8rem;padding:.35rem .7rem;cursor:pointer}
+.menu::before{content:'≡ ';color:var(--vio)}
+.top.open .menu::before{content:'× '}
 .lang{border:0;background:none;color:var(--mute);font-size:.8rem;cursor:pointer}
 
 /* page : une voie à gauche pour la fusée */
@@ -207,9 +210,13 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 @media (max-width:1000px){
   :root{--lane:0px}
   #rocket,#trail{display:none}
+  .menu{display:inline-block}
   .top nav{display:none}
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:20px}
-  .me{order:-1;width:min(56%,260px);margin:110px auto 40px}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;padding:8px var(--gut) 18px;background:#07070df5;border-bottom:1px dashed var(--line)}
+  .top.open nav a{font-size:1rem;padding:.7rem 0;border-bottom:1px dashed var(--line);color:var(--ink)}
+  .top.open nav a::before{content:'> ';opacity:1}.top.open nav a::after{content:none}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:10px}
+  .me{order:-1;width:min(46%,210px);margin:40px auto 10px}
   .me .tog{display:none}
   .me .ball{cursor:pointer}
   .sys{grid-template-columns:1fr;gap:46px}.sys .pl{max-width:280px}
@@ -218,7 +225,10 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 }
 @media (max-width:600px){
   body{font-size:14px;line-height:1.65}
-  section{margin-top:110px}
+  /* sur téléphone, les longs textes passent en Plex Sans : la mono reste pour les étiquettes et l'ASCII */
+  .lead,.leg li,.sys p,.dom > p,.contact p,.sec-h p,.sheet p{font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:.98rem;line-height:1.6}
+  .hero h1{margin-top:16px;font-size:2.9rem}
+  section{margin-top:84px}
   .sec-h{margin-bottom:36px}
   .hero{padding-bottom:20px}
   .pill{font-size:.78rem}
@@ -227,7 +237,7 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
 
   .ctas .btn{flex:1 1 auto;justify-content:center}
-  .say{margin-top:100px;font-size:1.35rem;min-height:3.2em}
+  .say{margin-top:64px;font-size:1.3rem;min-height:2.8em}
   .leg{grid-template-columns:30px minmax(0,1fr);gap:0 12px}.leg .mk,.leg .rail{font-size:8px;line-height:10px}.leg .rail{top:30px}
   .trip{gap:48px}
   .sys{gap:34px}
@@ -251,8 +261,8 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 <a class="skip" href="#experience">Aller au contenu</a>
 <header class="top">
   <a class="mark" href="#profil">Jade<span>.</span>B</a>
-  <nav aria-label="Sections"><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
-  <div class="tools"><a class="btn s f" href="#">CV</a><button class="lang" type="button" aria-label="Changer de langue">FR / EN</button></div>
+  <nav aria-label="Sections" id="nav"><a href="#experience">Expérience</a><a href="#formation">Formation</a><a href="#projets">Projets</a><a href="#competences">Compétences</a><a href="#contact">Contact</a></nav>
+  <div class="tools"><a class="btn s f" href="#">CV</a><button class="lang" type="button" aria-label="Changer de langue">FR / EN</button><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div>
 </header>
 
 <pre id="trail" aria-hidden="true"></pre>

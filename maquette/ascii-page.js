@@ -63,12 +63,24 @@ function type(el){const s=el.dataset.say;el.setAttribute('aria-label',s);
   tog.addEventListener('click',()=>{const on=tog.getAttribute('aria-pressed')!=='true';tog.setAttribute('aria-pressed',on);me.classList.toggle('ascii',on);tog.textContent=on?'Version photo':'Version ASCII'});
 })();
 
+// ---------- menu sur téléphone ----------
+(()=>{const b=$('#menu'),top=b.closest('.top'),set=v=>{top.classList.toggle('open',v);b.setAttribute('aria-expanded',v);b.textContent=v?'Fermer':'Menu'};
+  b.addEventListener('click',()=>set(!top.classList.contains('open')));
+  $$('#nav a').forEach(a=>a.addEventListener('click',()=>set(false)));
+  addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})})();
+
 // ---------- expérience : étoiles qui scintillent, trajet en pointillés ----------
 (()=>{const MK={big:[['   .   ',' --*-- ','   \'   '],['   :   ','-==*==-','   :   ']],small:[['       ','  -+-  ','       '],['   .   ','  -*-  ','   .   ']],ghost:[[' .   . ','   o   ',' \'   \' '],['  . .  ','   o   ','  \' \'  ']]};
   const els=$$('[data-mk]');els.forEach(el=>el.textContent=MK[el.dataset.mk][0].join('\n'));
   if(!R)setInterval(()=>els.forEach((el,i)=>{el.textContent=MK[el.dataset.mk][Math.random()<.3?1:0].join('\n')}),420);
-  function rails(){$$('.rail').forEach(el=>{const n=Math.ceil(el.clientHeight/14);el.textContent=Array.from({length:n},(_,i)=>i%3===2?' ':':').join('\n')})}
-  rails();addEventListener('resize',rails);addEventListener('load',rails);
+  // le trajet se trace au fil du défilement : la partie visible suit le milieu de l'écran
+  const rl=$$('.rail'),seen=new Map();
+  function rails(){rl.forEach(el=>{const lh=parseFloat(getComputedStyle(el).lineHeight)||14,n=Math.ceil(el.clientHeight/lh),r=el.getBoundingClientRect();
+    const k=R?n:Math.max(0,Math.min(n,Math.floor((innerHeight*.62-r.top)/lh)));
+    if(seen.get(el)===k)return;seen.set(el,k);
+    el.textContent=Array.from({length:n},(_,i)=>i>=k?' ':i%3===2?' ':(i===k-1&&k<n?'.':':')).join('\n')})}
+  let rq=0;const rq1=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;rails()})};
+  rails();addEventListener('scroll',rq1,{passive:true});addEventListener('resize',()=>{seen.clear();rq1()});addEventListener('load',()=>{seen.clear();rails()});
 })();
 
 // ---------- formation : trois planètes ----------
