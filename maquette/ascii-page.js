@@ -103,9 +103,24 @@ const thumb=(g,p,t,big)=>{const L=p.look,c=g.c/2,y=g.r/2,r=big?g.r*.62:g.r*.86;
   if(L.ring)AK.ringed(g,{x:c,y,r:r*.7,a:r*1.25,b:r*.32,tilt:L.tilt*.6,spin:t*L.sp,relief:L.relief,t});
   else AK.sphere(g,{x:c,y,r,spin:t*L.sp,relief:L.relief})};
 $('#groups').innerHTML=KINDS.map(([k,n])=>{const items=PJ.filter(p=>p.kind===k);
-  return `<h3 class="grp reveal"><b>${n}</b>(${items.length})</h3><div class="idx">${items.map((p,j)=>`<button class="pj reveal" type="button" data-i="${PJ.indexOf(p)}"><span class="no">${String(j+1).padStart(2,'0')}</span><pre class="th" aria-hidden="true"></pre><span><h4>${p.title}</h4><span class="tg">${(p.tags||[]).slice(0,4).join(' · ')}</span></span><span class="go" aria-hidden="true">--></span></button>`).join('')}</div>`}).join('');
+  return `<h3 class="grp reveal"><b>${n}</b>(${items.length})</h3><div class="idx">${items.map((p,j)=>`<button class="pj reveal" type="button" data-i="${PJ.indexOf(p)}"><span class="no">${String(j+1).padStart(2,'0')}</span>${p.img?`<span class="th ph" aria-hidden="true"><img src="${p.img}" alt=""><pre></pre></span>`:'<pre class="th" aria-hidden="true"></pre>'}<span><h4>${p.title}</h4><span class="tg">${(p.tags||[]).slice(0,4).join(' · ')}</span></span><span class="go" aria-hidden="true">--></span></button>`).join('')}</div>`}).join('');
 $$('#groups .reveal').forEach(el=>io.observe(el));
-$$('.pj').forEach(b=>{const p=PJ[+b.dataset.i],el=$('.th',b),g=new Grid(24,11);AK.fit(el,24);let hover=0;
+// projet avec image : la vignette ronde montre l'image, qui se développe depuis sa version ASCII (comme la photo de profil)
+// et repasse en ASCII au survol
+const SCR='@#%*+=-:. ';
+$$('.pj').forEach(b=>{const th=$('.th',b);if(!th.classList.contains('ph'))return;
+  const im=$('img',th),pre=$('pre',th),C=32,Rw=16;AK.fit(pre,C);let txt=null,raf=0;
+  const scramble=(ms,done)=>{cancelAnimationFrame(raf);if(R||!txt){pre.textContent=txt||'';done&&done();return}const t0=performance.now();
+    (function f(t){const k=(t-t0)/ms;pre.textContent=[...txt].map((ch,i)=>ch==='\n'?ch:((i%(C+1))/C+((i/(C+1))|0)/Rw)/2<k?ch:SCR[(Math.random()*SCR.length)|0]).join('');
+      if(k<1.1)raf=requestAnimationFrame(f);else{pre.textContent=txt;done&&done()}})(t0)};
+  const on=()=>{b.classList.add('asc');scramble(500)},off=()=>b.classList.remove('asc');
+  const ready=()=>{txt=AK.image(im,C,Rw);if(!txt)return;
+    new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();b.classList.add('asc');
+      scramble(1100,()=>setTimeout(()=>{if(!b.matches(':hover,:focus-visible'))off()},700))},{threshold:.6}).observe(th);
+    b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')on()});b.addEventListener('pointerleave',off);
+    b.addEventListener('focus',on);b.addEventListener('blur',off)};
+  im.complete&&im.naturalWidth?ready():im.addEventListener('load',ready)});
+$$('.pj').forEach(b=>{const p=PJ[+b.dataset.i],el=$('pre.th',b);if(!el)return;const g=new Grid(24,11);AK.fit(el,24);let hover=0;
   b.addEventListener('pointerenter',()=>hover=1);b.addEventListener('pointerleave',()=>hover=0);
   let acc=0,lt=0;AK.scene(el,t=>{acc+=(t-lt)*(hover?3:1);lt=t;g.clear();thumb(g,p,acc,false);el.innerHTML=g.html()})});
 
