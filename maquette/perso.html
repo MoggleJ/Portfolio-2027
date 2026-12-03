@@ -7,13 +7,13 @@
 <meta name="description" content="La partie personnelle du portfolio de Jade Barbier : voyages, carnet photo, lectures, mangas, électronique et souvenirs d'enfance.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&family=Bebas+Neue&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('mj-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
 /* même univers que ascii.html (thème clair par défaut, sombre si choisi) : caractères violets, titres Sora avec un mot en italique */
 :root{
-  --bg:#f6f1e6;--ink:#2a332e;--mute:#5d6862;--dim:#98a29a;--line:#2a332e26;
-  --vio:#c2552f;--hi:#18221d;--ok:#2f8a5b;--pl:#3f73a3;--star:63,115,163;--panel:#fffbf3;--top:#f6f1e6e6;--soft:#2a332e05;--sel:#c2552f12;
+  --bg:#ffffff;--ink:#031514;--mute:#40514f;--dim:#93a3a1;--line:#03151426;
+  --vio:#2f7f7a;--hi:#031514;--ok:#2f7f7a;--pl:#489c97;--star:72,156,151;--panel:#ffffff;--top:#ffffffeb;--soft:#489c9708;--sel:#489c9714;
   --gut:clamp(16px,4vw,48px);color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -103,6 +103,10 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
   .tab{padding:10px}.tab pre{display:none}
   .photos{grid-template-columns:1fr}
 }
+/* thème clair : titres Bebas Neue en capitales et textes Montserrat, comme ascii.html */
+:root:not([data-theme=dark]) h1,:root:not([data-theme=dark]) .panel h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:0;color:#489c97}
+:root:not([data-theme=dark]) h1 em,:root:not([data-theme=dark]) .panel h2 em{font-family:inherit;font-style:normal;color:var(--ink)}
+:root:not([data-theme=dark]) .intro,:root:not([data-theme=dark]) .panel p{font-family:Montserrat,system-ui,sans-serif}
 </style>
 </head>
 <body>
