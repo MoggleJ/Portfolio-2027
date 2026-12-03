@@ -8,11 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('mj-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <style>
-/* même univers que ascii.html : fond nuit, caractères violets, titres Sora avec un mot en italique */
+/* même univers que ascii.html (thème clair par défaut, sombre si choisi) : caractères violets, titres Sora avec un mot en italique */
 :root{
+  --bg:#f6f1e6;--ink:#2a332e;--mute:#5d6862;--dim:#98a29a;--line:#2a332e26;
+  --vio:#c2552f;--hi:#18221d;--ok:#2f8a5b;--pl:#3f73a3;--star:63,115,163;--panel:#fffbf3;--top:#f6f1e6e6;--soft:#2a332e05;--sel:#c2552f12;
+  --gut:clamp(16px,4vw,48px);color-scheme:light;
+}
+:root[data-theme="dark"]{
   --bg:#07070d;--ink:#ebe8f5;--mute:#a6a2bd;--dim:#6f6898;--line:#ffffff1c;
-  --vio:#c9b8ff;--hi:#f6f4ff;--ok:#7ef0b0;--gut:clamp(16px,4vw,48px);color-scheme:dark;
+  --vio:#c9b8ff;--hi:#f6f4ff;--ok:#7ef0b0;--pl:#6f6898;--star:201,184,255;--panel:#0b0a14;--top:#07070de6;--soft:#ffffff04;--sel:#c9b8ff12;color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
@@ -25,11 +31,11 @@ pre{margin:0;font-family:'IBM Plex Mono',ui-monospace,monospace;white-space:pre}
 b.p1{font-weight:inherit;color:var(--hi)}
 b.p2{font-weight:inherit;color:var(--vio)}
 b.p3{font-weight:inherit;color:var(--mute)}
-#globe{color:var(--dim)}
+#globe{color:var(--pl)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #sky{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);background:#07070de6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px dashed var(--line)}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--gut);background:var(--top);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px dashed var(--line)}
 .back{text-decoration:none;color:var(--mute);font-size:.88rem}
 .back::before{content:'<- ';color:var(--vio)}
 .back:hover{color:var(--hi)}
@@ -46,12 +52,12 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 
 /* onglets : une tuile par thème */
 .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;list-style:none}
-.tab{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 14px 12px;border:1px dashed var(--line);background:#ffffff04;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.tab{display:flex;flex-direction:column;gap:6px;width:100%;padding:14px 14px 12px;border:1px dashed var(--line);background:var(--soft);text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
 .tab i{font-style:normal;font-size:.75rem;color:var(--dim)}
 .tab pre{color:var(--mute);font-size:11px;line-height:12px;min-height:36px}
 .tab span{font-size:.86rem;font-weight:500;line-height:1.3}
 .tab:hover{border-color:var(--vio)}
-.tab[aria-selected="true"]{border:1px solid var(--vio);background:#c9b8ff12}
+.tab[aria-selected="true"]{border:1px solid var(--vio);background:var(--sel)}
 .tab[aria-selected="true"] pre,.tab[aria-selected="true"] i{color:var(--vio)}
 
 .panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:44px;align-items:start;margin-top:44px;min-height:420px}
@@ -77,7 +83,7 @@ h1 em,h2 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-
 /* carnet photo : la photo apparaît en ASCII puis se développe au survol */
 .photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .ph{margin:0}
-.ph .fr{position:relative;border:1px dashed var(--line);overflow:hidden;color:var(--mute);background:#0b0a14}
+.ph .fr{position:relative;border:1px dashed var(--line);overflow:hidden;color:var(--mute);background:var(--panel)}
 .ph .fr pre{position:relative;transition:opacity .5s}
 .ph .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
 .ph:hover .fr img,.ph:focus-within .fr img{opacity:1}

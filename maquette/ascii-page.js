@@ -17,13 +17,13 @@ function type(el){const s=el.dataset.say;el.setAttribute('aria-label',s);
 (()=>{const cv=$('#sky'),x=cv.getContext('2d');let W,H,dpr,stars=[],vel=0,lastY=scrollY;
   function seed(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
     const r=rng(5);stars=Array.from({length:Math.round(W*H/5200)},()=>({x:r()*W,y:r()*H*3,z:.15+r()*.5,p:r()*6.3,s:.5+r()*2}))}
-  function draw(t){const sy=scrollY;vel+=((sy-lastY)-vel)*.25;lastY=sy;
+  function draw(t){const sy=scrollY,sc=getComputedStyle(document.documentElement).getPropertyValue('--star').trim()||'201,184,255';vel+=((sy-lastY)-vel)*.25;lastY=sy;
     x.clearRect(0,0,W,H);x.font='13px "IBM Plex Mono",monospace';x.textBaseline='middle';
     for(const s of stars){const y=((s.y-sy*s.z)%(H*3)+H*3)%(H*3)-H*.1;if(y<-20||y>H+20)continue;
       const k=Math.sin(t*s.s+s.p),ch=k>.8?'*':k>.2?'+':'.';
-      x.fillStyle=`rgba(201,184,255,${(.18+s.z*.7)*(k>.2?1:.7)})`;x.fillText(ch,s.x,y);
+      x.fillStyle=`rgba(${sc},${(.18+s.z*.7)*(k>.2?1:.7)})`;x.fillText(ch,s.x,y);
       const sp=Math.abs(vel)*s.z;
-      if(sp>6){const n=Math.min(6,Math.floor(sp/6)),d=vel>0?1:-1;x.fillStyle=`rgba(201,184,255,${.12+s.z*.3})`;
+      if(sp>6){const n=Math.min(6,Math.floor(sp/6)),d=vel>0?1:-1;x.fillStyle=`rgba(${sc},${.12+s.z*.3})`;
         for(let j=1;j<=n;j++)x.fillText(j<3?':':'.',s.x,y+d*j*9)}}}
   seed();addEventListener('resize',seed);
   if(R){draw(0);return}
